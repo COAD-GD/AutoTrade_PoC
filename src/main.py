@@ -270,8 +270,9 @@ class WebPaperTradingAdapter:
     def __init__(self):
         self.account = os.getenv("BROKER_ACCOUNT")
         self.password = os.getenv("BROKER_PASSWORD")
+        # 同花顺模拟炒股: https://tradesim.10jqka.com.cn/
         self.broker_url = os.getenv(
-            "BROKER_URL", "https://xueqiu.com/P/paper-trading"
+            "BROKER_URL", "https://tradesim.10jqka.com.cn/"
         )
 
         if not self.account or not self.password:
@@ -286,14 +287,16 @@ class WebPaperTradingAdapter:
     def _build_prompt(self, decision: TradeDecision) -> str:
         verb = "买入" if decision.action == "BUY" else "卖出"
         return (
-            f"请在浏览器中完成以下模拟盘交易操作：\n"
-            f"1. 打开网址 {self.broker_url}\n"
-            f"2. 使用账号 {self.account} 登录 (密码已通过安全方式注入)\n"
-            f"3. 在搜索框中输入股票代码 {decision.symbol} 并选中该标的\n"
-            f"4. 点击「{verb}」按钮\n"
-            f"5. 在价格输入框输入 {decision.target_price:.2f}\n"
-            f"6. 在数量输入框输入 {decision.amount}\n"
-            f"7. 等待界面校验通过后再点击「确认下单」\n"
+            f"请在浏览器中完成以下【同花顺模拟炒股】交易操作：\n"
+            f"1. 打开网址 {self.broker_url} (同花顺模拟炒股首页)\n"
+            f"2. 点击右上角「登录」，使用同花顺账号 {self.account} 登录"
+            f" (密码已通过安全方式注入)\n"
+            f"3. 进入「模拟交易」工作台，在左侧切换到「{verb}」标签页\n"
+            f"4. 在「证券代码」输入框输入 {decision.symbol} 并等待自动匹配该标的\n"
+            f"5. 在「委托价格」输入框输入 {decision.target_price:.2f}\n"
+            f"6. 在「委托数量」输入框输入 {decision.amount} (单位: 股)\n"
+            f"7. 点击「{verb}」提交按钮，等待弹出二次确认对话框\n"
+            f"8. 等待界面校验通过后再点击「确认」完成下单\n"
         )
 
     def execute(self, decision: TradeDecision) -> None:
