@@ -1,0 +1,6 @@
+akshare>=1.12.0
+pandas>=2.0.0
+# 通过 DashScope OpenAI 兼容协议调用 Qwen 系列模型
+openai>=1.30.0
+python-dotenv>=1.0.0
+# openclaw  # 由 OpenClaw 官方分发，按需手动安装
